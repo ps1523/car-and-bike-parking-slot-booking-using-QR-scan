@@ -1,6 +1,4 @@
-Sure! Here’s a professional **README** for your project **“Car and Bike Parking Slot Booking using QR Scan”**. You can copy it directly to `README.md` in your repo.
 
-```markdown
 # Car and Bike Parking Slot Booking using QR Scan
 
 ## Overview
