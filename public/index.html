@@ -1,528 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#667eea" />
-    
-    <title>PSB - Smart Parking Solutions India</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="PSB - India's smartest parking solution. Book parking slots instantly at malls, cinemas, and event halls with QR code technology. Available in Mumbai, Delhi, Bangalore, Chennai and more." />
-    <meta name="keywords" content="parking booking, smart parking, QR code parking, mall parking, cinema parking, event parking, online parking booking, India parking solution" />
-    <meta name="author" content="PSB - Parking Slot Booking" />
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="PSB - Smart Parking Solutions India" />
-    <meta property="og:description" content="Book your parking slot in seconds with QR code technology. Available at Malls, Cinemas, and Event Halls across India." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.psb.com" />
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PSB - Smart Parking Solutions" />
-    <meta name="twitter:description" content="Book parking slots instantly with QR code technology across India" />
-    
-    <!-- Structured Data for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "PSB - Parking Slot Booking",
-      "description": "India's leading smart parking solution",
-      "url": "https://www.psb.com",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-1800-123-4567",
-        "contactType": "Customer Service",
-        "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": [
-        "https://www.facebook.com/psb",
-        "https://www.twitter.com/psb",
-        "https://www.instagram.com/psb",
-        "https://www.linkedin.com/company/psb"
-      ]
-    }
-    </script>
-    
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#667eea" />
+  <title>PSB - Smart Parking Solutions India</title>
+
+  <!-- SEO -->
+  <meta name="description" content="PSB - India's smartest parking solution. Book parking slots instantly at malls, cinemas, and event halls with QR code technology." />
+  <meta name="keywords" content="smart parking, QR code parking, mall parking, cinema parking, event parking" />
+
+  <!-- React + Tailwind + Lucide -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 </head>
-<body>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        const { Car, Bike, MapPin, Clock, QrCode, CreditCard, CheckCircle, XCircle, Navigation, Building2, Film, PartyPopper, Trash2, Eye, AlertCircle, Shield, Zap, Award, Users, PhoneCall, Mail, Facebook, Twitter, Instagram, Linkedin, Menu, X, ArrowRight, Star, TrendingUp } = lucide;
+<body class="bg-white font-sans">
+  <div id="root"></div>
 
-        const ParkingWebsite = () => {
-          const [currentPage, setCurrentPage] = useState('home');
-          const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-          const [step, setStep] = useState(1);
-          const [bookings, setBookings] = useState([]);
-          const [selectedCity, setSelectedCity] = useState('');
-          const [selectedArea, setSelectedArea] = useState('');
-          const [selectedVenue, setSelectedVenue] = useState(null);
-          const [selectedSlot, setSelectedSlot] = useState(null);
-          const [qrCode, setQrCode] = useState('');
-          const [showQR, setShowQR] = useState(false);
-          const [showScanner, setShowScanner] = useState(false);
-          const [scanInput, setScanInput] = useState('');
+  <script type="text/babel">
+    const { useState } = React;
+    const { ArrowRight, TrendingUp, Building2, CheckCircle, Star, Shield, Zap, Users } = lucide;
 
-          const [bookingForm, setBookingForm] = useState({
-            vehicleType: 'car',
-            vehicleNumber: '',
-            userName: '',
-            phone: '',
-            persons: 1,
-            duration: 1,
-            durationType: 'hours',
-            email: ''
-          });
+    const Navbar = ({ setPage }) => (
+      <nav className="bg-indigo-600 text-white p-4 flex justify-between items-center">
+        <div className="text-xl font-bold cursor-pointer" onClick={() => setPage('home')}>PSB</div>
+        <div className="space-x-6">
+          <button onClick={() => setPage('home')} className="hover:underline">Home</button>
+          <button onClick={() => setPage('features')} className="hover:underline">Features</button>
+          <button onClick={() => setPage('contact')} className="hover:underline">Contact</button>
+        </div>
+      </nav>
+    );
 
-          const cities = [
-            { id: 1, name: 'Mumbai', areas: ['Andheri', 'Bandra', 'Juhu', 'Lower Parel'] },
-            { id: 2, name: 'Delhi', areas: ['Connaught Place', 'Saket', 'Nehru Place', 'Karol Bagh'] },
-            { id: 3, name: 'Bangalore', areas: ['Koramangala', 'Indiranagar', 'Whitefield', 'MG Road'] },
-            { id: 4, name: 'Chennai', areas: ['T Nagar', 'Anna Nagar', 'Velachery', 'Adyar'] }
-          ];
+    const HeroSection = () => (
+      <section className="text-center py-20 bg-gradient-to-r from-indigo-500 to-indigo-700 text-white">
+        <h1 className="text-4xl md:text-6xl font-bold mb-4">India's Smartest Parking Solution</h1>
+        <p className="text-lg md:text-2xl mb-6">Book parking slots instantly at malls, cinemas, and event halls with QR code technology.</p>
+        <button className="bg-white text-indigo-600 font-bold px-6 py-3 rounded shadow hover:bg-gray-100 flex items-center mx-auto">
+          Get Started <ArrowRight className="ml-2" />
+        </button>
+      </section>
+    );
 
-          const venues = [
-            {
-              id: 1,
-              name: 'Phoenix Mall',
-              type: 'mall',
-              icon: Building2,
-              totalSlots: { car: 120, bike: 80 },
-              pricePerHour: { car: 50, bike: 20 },
-              pricePerDay: { car: 400, bike: 150 },
-              floors: ['Ground Floor', 'First Floor', 'Second Floor'],
-              image: '🏢'
-            },
-            {
-              id: 2,
-              name: 'Inox Cinema',
-              type: 'cinema',
-              icon: Film,
-              totalSlots: { car: 80, bike: 60 },
-              pricePerHour: { car: 40, bike: 15 },
-              pricePerDay: { car: 350, bike: 120 },
-              floors: ['Ground Floor', 'Basement'],
-              image: '🎬'
-            },
-            {
-              id: 3,
-              name: 'Grand Celebration Hall',
-              type: 'marriage',
-              icon: PartyPopper,
-              totalSlots: { car: 200, bike: 150 },
-              pricePerHour: { car: 30, bike: 10 },
-              pricePerDay: { car: 250, bike: 80 },
-              floors: ['Open Parking', 'Covered Area'],
-              image: '💒'
-            }
-          ];
+    const FeaturesSection = () => (
+      <section className="py-20 px-4 md:px-20 bg-gray-50">
+        <h2 className="text-3xl font-bold text-center mb-12">Features</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-white p-6 rounded shadow hover:shadow-lg transition">
+            <CheckCircle className="w-8 h-8 text-indigo-600 mb-4" />
+            <h3 className="font-bold text-xl mb-2">Instant Booking</h3>
+            <p>Reserve your parking slot instantly using our mobile app or website.</p>
+          </div>
+          <div className="bg-white p-6 rounded shadow hover:shadow-lg transition">
+            <Shield className="w-8 h-8 text-indigo-600 mb-4" />
+            <h3 className="font-bold text-xl mb-2">Secure Payment</h3>
+            <p>All transactions are secure with encrypted payment gateways.</p>
+          </div>
+          <div className="bg-white p-6 rounded shadow hover:shadow-lg transition">
+            <Zap className="w-8 h-8 text-indigo-600 mb-4" />
+            <h3 className="font-bold text-xl mb-2">Fast Entry</h3>
+            <p>Use QR code for fast entry and exit at all our parking locations.</p>
+          </div>
+        </div>
+      </section>
+    );
 
-          const [parkingSlots, setParkingSlots] = useState({});
+    const ContactSection = () => (
+      <section className="py-20 px-4 md:px-20 bg-white">
+        <h2 className="text-3xl font-bold text-center mb-12">Contact Us</h2>
+        <form className="max-w-xl mx-auto space-y-4">
+          <input type="text" placeholder="Your Name" className="w-full border p-3 rounded" />
+          <input type="email" placeholder="Your Email" className="w-full border p-3 rounded" />
+          <textarea placeholder="Message" className="w-full border p-3 rounded h-32"></textarea>
+          <button className="bg-indigo-600 text-white font-bold px-6 py-3 rounded hover:bg-indigo-700">Send Message</button>
+        </form>
+      </section>
+    );
 
-          useEffect(() => {
-            const initialSlots = {};
-            venues.forEach(venue => {
-              initialSlots[venue.id] = generateSlots(venue);
-            });
-            setParkingSlots(initialSlots);
-          }, []);
+    const ParkingWebsite = () => {
+      const [currentPage, setCurrentPage] = useState('home');
 
-          const generateSlots = (venue) => {
-            const slots = {};
-            venue.floors.forEach((floor, floorIdx) => {
-              slots[floor] = {
-                car: Array.from({ length: venue.totalSlots.car / venue.floors.length }, (_, i) => ({
-                  id: `C${floorIdx}${String.fromCharCode(65 + Math.floor(i / 10))}${(i % 10) + 1}`,
-                  type: 'car',
-                  available: Math.random() > 0.3,
-                  floor: floor
-                })),
-                bike: Array.from({ length: venue.totalSlots.bike / venue.floors.length }, (_, i) => ({
-                  id: `B${floorIdx}${String.fromCharCode(65 + Math.floor(i / 10))}${(i % 10) + 1}`,
-                  type: 'bike',
-                  available: Math.random() > 0.2,
-                  floor: floor
-                }))
-              };
-            });
-            return slots;
-          };
+      return (
+        <div>
+          <Navbar setPage={setCurrentPage} />
+          {currentPage === 'home' && <HeroSection />}
+          {currentPage === 'features' && <FeaturesSection />}
+          {currentPage === 'contact' && <ContactSection />}
+        </div>
+      );
+    };
 
-          const getAvailableSlots = (venueId, vehicleType) => {
-            if (!parkingSlots[venueId]) return { available: 0, total: 0 };
-            let available = 0;
-            let total = 0;
-            Object.values(parkingSlots[venueId]).forEach(floor => {
-              const slots = floor[vehicleType] || [];
-              total += slots.length;
-              available += slots.filter(s => s.available).length;
-            });
-            return { available, total };
-          };
-
-          const calculatePrice = () => {
-            if (!selectedVenue || !bookingForm.duration) return 0;
-            const priceKey = bookingForm.durationType === 'hours' ? 'pricePerHour' : 'pricePerDay';
-            return selectedVenue[priceKey][bookingForm.vehicleType] * bookingForm.duration;
-          };
-
-          const generateQRCode = () => {
-            const code = `PSB${Date.now().toString().slice(-8)}${Math.random().toString(36).substr(2, 4).toUpperCase()}`;
-            return code;
-          };
-
-          const handleBooking = () => {
-            if (!selectedSlot || !bookingForm.vehicleNumber || !bookingForm.userName || !bookingForm.phone) {
-              alert('Please fill all required fields');
-              return;
-            }
-
-            const qr = generateQRCode();
-            const newBooking = {
-              id: Date.now(),
-              qrCode: qr,
-              ...bookingForm,
-              city: selectedCity,
-              area: selectedArea,
-              venue: selectedVenue.name,
-              slot: selectedSlot,
-              price: calculatePrice(),
-              bookingDate: new Date().toLocaleString(),
-              status: 'active'
-            };
-
-            setBookings([newBooking, ...bookings]);
-            setQrCode(qr);
-            setShowQR(true);
-
-            const updatedSlots = { ...parkingSlots };
-            Object.keys(updatedSlots[selectedVenue.id]).forEach(floor => {
-              const slotArray = updatedSlots[selectedVenue.id][floor][bookingForm.vehicleType];
-              const slotIndex = slotArray.findIndex(s => s.id === selectedSlot.id);
-              if (slotIndex !== -1) {
-                slotArray[slotIndex].available = false;
-              }
-            });
-            setParkingSlots(updatedSlots);
-          };
-
-          const handleQRScan = () => {
-            const booking = bookings.find(b => b.qrCode === scanInput);
-            if (booking) {
-              alert(`✅ Valid Booking Found!\\n\\nSlot: ${booking.slot.id}\\nVehicle: ${booking.vehicleNumber}\\nName: ${booking.userName}\\nFloor: ${booking.slot.floor}`);
-            } else {
-              alert('❌ Invalid QR Code');
-            }
-            setScanInput('');
-          };
-
-          const deleteBooking = (id) => {
-            const booking = bookings.find(b => b.id === id);
-            if (booking && window.confirm('Delete this booking?')) {
-              const venue = venues.find(v => v.name === booking.venue);
-              if (venue) {
-                const updatedSlots = { ...parkingSlots };
-                Object.keys(updatedSlots[venue.id]).forEach(floor => {
-                  const slotArray = updatedSlots[venue.id][floor][booking.vehicleType];
-                  const slotIndex = slotArray.findIndex(s => s.id === booking.slot.id);
-                  if (slotIndex !== -1) {
-                    slotArray[slotIndex].available = true;
-                  }
-                });
-                setParkingSlots(updatedSlots);
-              }
-              setBookings(bookings.filter(b => b.id !== id));
-            }
-          };
-
-          const resetBooking = () => {
-            setStep(1);
-            setSelectedCity('');
-            setSelectedArea('');
-            setSelectedVenue(null);
-            setSelectedSlot(null);
-            setShowQR(false);
-            setBookingForm({
-              vehicleType: 'car',
-              vehicleNumber: '',
-              userName: '',
-              phone: '',
-              persons: 1,
-              duration: 1,
-              durationType: 'hours',
-              email: ''
-            });
-          };
-
-          const HomePage = () => (
-            <div>
-              <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500">
-                <div className="absolute inset-0 overflow-hidden">
-                  <div className="absolute w-96 h-96 bg-white opacity-10 rounded-full -top-20 -left-20 animate-pulse"></div>
-                  <div className="absolute w-96 h-96 bg-white opacity-10 rounded-full -bottom-20 -right-20 animate-pulse delay-1000"></div>
-                </div>
-                
-                <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-                  <div className="text-8xl mb-8 animate-bounce">🅿️</div>
-                  <h1 className="text-6xl md:text-7xl font-bold text-white mb-6 leading-tight">
-                    Smart Parking<br/>Made Simple
-                  </h1>
-                  <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-                    Book your parking slot in seconds with QR code technology. Available at Malls, Cinemas, and Event Halls across India.
-                  </p>
-                  <div className="flex flex-wrap gap-4 justify-center">
-                    <button 
-                      onClick={() => setCurrentPage('booking')}
-                      className="px-8 py-4 bg-white text-indigo-600 rounded-full font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-2xl flex items-center gap-2"
-                    >
-                      Book Now <ArrowRight className="w-5 h-5" />
-                    </button>
-                    <button 
-                      onClick={() => setCurrentPage('about')}
-                      className="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-indigo-600 transition"
-                    >
-                      Learn More
-                    </button>
-                  </div>
-                  
-                  <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-                      <div className="text-4xl mb-3">⚡</div>
-                      <h3 className="text-2xl font-bold text-white mb-2">Instant Booking</h3>
-                      <p className="text-white/80">Book in under 60 seconds</p>
-                    </div>
-                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-                      <div className="text-4xl mb-3">📱</div>
-                      <h3 className="text-2xl font-bold text-white mb-2">QR Technology</h3>
-                      <p className="text-white/80">Google Lens compatible</p>
-                    </div>
-                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-                      <div className="text-4xl mb-3">💰</div>
-                      <h3 className="text-2xl font-bold text-white mb-2">Best Prices</h3>
-                      <p className="text-white/80">Hourly & daily rates</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 bg-gray-50">
-                <div className="container mx-auto px-6">
-                  <div className="text-center mb-16">
-                    <h2 className="text-5xl font-bold text-gray-800 mb-4">Why Choose PSB?</h2>
-                    <p className="text-xl text-gray-600">The future of parking is here</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {[
-                      { icon: '🎯', title: 'Real-Time Availability', desc: 'See available slots instantly' },
-                      { icon: '🔒', title: 'Secure Payment', desc: 'Safe & encrypted transactions' },
-                      { icon: '📍', title: 'Multi-Location', desc: 'Malls, cinemas & event halls' },
-                      { icon: '⏰', title: 'Flexible Duration', desc: 'Book by hour or day' },
-                      { icon: '🚗', title: 'Car & Bike Parking', desc: 'Support for all vehicles' },
-                      { icon: '📊', title: 'Smart Dashboard', desc: 'Manage all bookings easily' },
-                      { icon: '🎫', title: 'Digital QR Pass', desc: 'No paper tickets needed' },
-                      { icon: '💳', title: 'Easy Refunds', desc: 'Hassle-free cancellations' }
-                    ].map((feature, idx) => (
-                      <div key={idx} className="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2">
-                        <div className="text-5xl mb-4">{feature.icon}</div>
-                        <h3 className="text-xl font-bold text-gray-800 mb-2">{feature.title}</h3>
-                        <p className="text-gray-600">{feature.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
-                <div className="container mx-auto px-6">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-                    <div>
-                      <TrendingUp className="w-12 h-12 mx-auto mb-4" />
-                      <div className="text-5xl font-bold mb-2">50K+</div>
-                      <p className="text-xl text-white/80">Active Users</p>
-                    </div>
-                    <div>
-                      <Building2 className="w-12 h-12 mx-auto mb-4" />
-                      <div className="text-5xl font-bold mb-2">200+</div>
-                      <p className="text-xl text-white/80">Partner Venues</p>
-                    </div>
-                    <div>
-                      <CheckCircle className="w-12 h-12 mx-auto mb-4" />
-                      <div className="text-5xl font-bold mb-2">1M+</div>
-                      <p className="text-xl text-white/80">Bookings Completed</p>
-                    </div>
-                    <div>
-                      <Star className="w-12 h-12 mx-auto mb-4" />
-                      <div className="text-5xl font-bold mb-2">4.8/5</div>
-                      <p className="text-xl text-white/80">User Rating</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 bg-white">
-                <div className="container mx-auto px-6">
-                  <div className="text-center mb-16">
-                    <h2 className="text-5xl font-bold text-gray-800 mb-4">How It Works</h2>
-                    <p className="text-xl text-gray-600">Simple steps to hassle-free parking</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-                    {[
-                      { num: '1', icon: '📍', title: 'Choose Location', desc: 'Select your city and area' },
-                      { num: '2', icon: '🏢', title: 'Pick Venue', desc: 'Choose from available venues' },
-                      { num: '3', icon: '🅿️', title: 'Select Slot', desc: 'Pick your parking spot' },
-                      { num: '4', icon: '💳', title: 'Make Payment', desc: 'Secure online payment' },
-                      { num: '5', icon: '📱', title: 'Get QR Code', desc: 'Show at entrance & park' }
-                    ].map((step, idx) => (
-                      <div key={idx} className="relative">
-                        <div className="bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl p-8 text-white text-center shadow-xl">
-                          <div className="absolute -top-4 -right-4 w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-2xl font-bold text-gray-800">
-                            {step.num}
-                          </div>
-                          <div className="text-5xl mb-4">{step.icon}</div>
-                          <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                          <p className="text-white/90">{step.desc}</p>
-                        </div>
-                        {idx < 4 && (
-                          <div className="hidden md:block absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
-                            <ArrowRight className="w-6 h-6 text-indigo-600" />
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="text-center mt-12">
-                    <button 
-                      onClick={() => setCurrentPage('booking')}
-                      className="px-10 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-full font-bold text-lg hover:shadow-2xl transition transform hover:scale-105"
-                    >
-                      Start Booking Now
-                    </button>
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 bg-gray-50">
-                <div className="container mx-auto px-6">
-                  <div className="text-center mb-16">
-                    <h2 className="text-5xl font-bold text-gray-800 mb-4">What Our Users Say</h2>
-                    <p className="text-xl text-gray-600">Trusted by thousands across India</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {[
-                      { name: 'Rajesh Kumar', role: 'Mumbai', rating: 5, text: 'Amazing service! No more circling around looking for parking. The QR code system is brilliant.' },
-                      { name: 'Priya Sharma', role: 'Bangalore', rating: 5, text: 'Super convenient for mall visits. I always pre-book now. Saved me so much time and hassle!' },
-                      { name: 'Amit Patel', role: 'Delhi', rating: 5, text: 'Used it for a wedding function. Parking for 200 cars was seamless. Highly recommended!' }
-                    ].map((review, idx) => (
-                      <div key={idx} className="bg-white rounded-2xl p-8 shadow-xl">
-                        <div className="flex mb-4">
-                          {[...Array(review.rating)].map((_, i) => (
-                            <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                          ))}
-                        </div>
-                        <p className="text-gray-700 mb-6 italic">"{review.text}"</p>
-                        <div className="flex items-center">
-                          <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
-                            {review.name[0]}
-                          </div>
-                          <div>
-                            <div className="font-bold text-gray-800">{review.name}</div>
-                            <div className="text-gray-600 text-sm">{review.role}</div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            </div>
-          );
-
-          const AboutPage = () => (
-            <div className="pt-20">
-              <section className="py-20 bg-gradient-to-br from-indigo-100 to-purple-100">
-                <div className="container mx-auto px-6">
-                  <div className="max-w-4xl mx-auto text-center">
-                    <div className="text-7xl mb-6">🅿️</div>
-                    <h1 className="text-5xl font-bold text-gray-800 mb-6">About PSB</h1>
-                    <p className="text-xl text-gray-700 leading-relaxed">
-                      Parking Slot Booking (PSB) is India's leading smart parking solution, revolutionizing how people find and book parking spaces. Founded in 2023, we've helped over 50,000 users across major Indian cities find convenient parking at malls, cinemas, and event venues.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 bg-white">
-                <div className="container mx-auto px-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div>
-                      <h2 className="text-4xl font-bold text-gray-800 mb-6">Our Mission</h2>
-                      <p className="text-lg text-gray-700 mb-4">
-                        To eliminate parking hassles in urban India by providing instant, technology-driven parking solutions that save time, reduce stress, and contribute to smarter cities.
-                      </p>
-                      <p className="text-lg text-gray-700">
-                        We believe parking should be the easiest part of your journey, not the hardest. That's why we've partnered with 200+ venues across India to bring you seamless parking experiences.
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-8 text-white text-center">
-                        <div className="text-5xl mb-3">🎯</div>
-                        <div className="text-3xl font-bold mb-2">100%</div>
-                        <p>Digital Process</p>
-                      </div>
-                      <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-8 text-white text-center">
-                        <div className="text-5xl mb-3">⚡</div>
-                        <div className="text-3xl font-bold mb-2">60s</div>
-                        <p>Avg Booking Time</p>
-                      </div>
-                      <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-8 text-white text-center">
-                        <div className="text-5xl mb-3">🏆</div>
-                        <div className="text-3xl font-bold mb-2">4.8</div>
-                        <p>User Rating</p>
-                      </div>
-                      <div className="bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl p-8 text-white text-center">
-                        <div className="text-5xl mb-3">🌍</div>
-                        <div className="text-3xl font-bold mb-2">25+</div>
-                        <p>Cities Covered</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 bg-gray-50">
-                <div className="container mx-auto px-6">
-                  <h2 className="text-4xl font-bold text-center text-gray-800 mb-12">Our Core Values</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div className="bg-white rounded-2xl p-8 shadow-xl text-center">
-                      <Shield className="w-16 h-16 text-indigo-600 mx-auto mb-4" />
-                      <h3 className="text-2xl font-bold text-gray-800 mb-3">Trust & Security</h3>
-                      <p className="text-gray-600">Your data and payments are 100% secure with end-to-end encryption</p>
-                    </div>
-                    <div className="bg-white rounded-2xl p-8 shadow-xl text-center">
-                      <Zap className="w-16 h-16 text-indigo-600 mx-auto mb-4" />
-                      <h3 className="text-2xl font-bold text-gray-800 mb-3">Innovation</h3>
-                      <p className="text-gray-600">Cutting-edge QR technology and real-time slot updates</p>
-                    </div>
-                    <div className="bg-white rounded-2xl p-8 shadow-xl text-center">
-                      <Users className="w-16 h-16 text-indigo-600 mx-auto mb-4" />
-                      <h3 className="text-2xl font-bold text-gray-800 mb-3">Customer First</h3>
-                      <p className="text-gray-600">24/7 support and hassle-free booking experience</p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </div>
-          );   
+    ReactDOM.createRoot(document.getElementById('root')).render(<ParkingWebsite />);
+  </script>
+</body>
+</html>
